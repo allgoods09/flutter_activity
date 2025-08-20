@@ -1,0 +1,92 @@
+void main() {
+  // ---- Variables ----
+  int age = 21;
+  double price = 99.99;
+  String name = "Cris";
+  bool isStudent = true;
+
+  // ---- List Example ----
+  List<String> fruits = ["Apple", "Banana", "Mango"];
+  print("Fruits: $fruits");
+
+  // ---- Map Example ----
+  Map<String, int> scores = {
+    "Alice": 90,
+    "Bob": 85,
+    "Cris": 95
+  };
+  print("Scores: $scores");
+
+  // ---- For loop (1–5) ----
+  for (int i = 1; i <= 5; i++) {
+    print("For loop number: $i");
+  }
+
+  // ---- While loop (1–5) ----
+  int count = 1;
+  while (count <= 5) {
+    print("While loop number: $count");
+    count++;
+  }
+
+  // ---- Constants ----
+  const double piValue = 3.1416;
+  final String today = DateTime.now().toString();
+  print("Pi: $piValue");
+  print("Today: $today");
+
+  // ---- Comments ----
+  // int, double, String, bool are variable types
+  // Lists hold multiple items
+  // Maps store key-value pairs
+  // Loops are used for repetition
+  // const = compile-time constant, final = run-time constant
+}
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        // ---- AppBar ----
+        appBar: AppBar(
+          title: const Text("Prelim App"),
+          backgroundColor: Colors.blue, // background color AppBar
+        ),
+
+        // ---- Body ----
+        body: const Center(
+          child: Text(
+            // Write exam guide or Flutter vs Dart
+            "Steps:\n1. Install Flutter SDK\n2. Install Android Studio/VS Code\n3. Run 'flutter create project'\n\nDifference:\nFlutter = Framework\nDart = Language",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 16),
+          ),
+        ),
+
+        // ---- Bottom Navigation ----
+        bottomNavigationBar: BottomNavigationBar(
+          backgroundColor: Colors.amber, // background color BottomNav
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home),
+              label: "Home",
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.settings),
+              label: "Settings",
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
